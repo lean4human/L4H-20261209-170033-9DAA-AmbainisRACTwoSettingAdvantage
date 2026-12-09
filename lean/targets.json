@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-170033-9DAA-AmbainisRACTwoSettingAdvantage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,d\\ge 2$, does there exist an $(n,d)\\mapsto 1$ quantum random access code using pure states and at most two projective measurement settings whose average probability of recovering the requested letter is strictly greater than that of every classical $(n,d)\\mapsto 1$ code with shared randomness?",
+          "title": "Two-setting quantum advantage for all (n,d) ↦ 1 random access codes",
+          "value": "The conjecture asks whether the minimum measurement resource identified by Theorem 2 suffices across all word lengths $n\\ge 2$ and alphabet sizes $d\\ge 2$."
+        },
+        "zh": {
+          "statement": "对任意整数 $n,d\\ge 2$，是否存在一个使用纯态和至多两种投影测量设置的 $(n,d)\\mapsto 1$ 量子随机访问码，使其正确恢复所查询字母的平均概率严格高于每一个允许共享随机性的经典 $(n,d)\\mapsto 1$ 随机访问码？",
+          "title": "所有 (n,d) ↦ 1 随机访问码的两测量设置量子优势",
+          "value": "这个猜想问的是，对任意词长 $n\\ge 2$ 和字母表大小 $d\\ge 2$，定理 2 所确定的最少测量设置数是否都足以实现量子优势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andris Ambainis",
+          "Dmitry Kravchenko",
+          "Sk Sazim",
+          "Joonwoo Bae",
+          "Ashutosh Rai"
+        ],
+        "locator": "arXiv:1510.03045v4, §5 “Remark”, printed and PDF p. 23, paragraph beginning “We could not consider instances with other values of (n, d)”. The conjecture begins “We conjecture that the quantum advantages would appear” and the next sentence specifies two measurement settings. The general existence question is restated in §6, p. 25.",
+        "path": "README.md",
+        "prior_credit": "Ambainis, Kravchenko, Sazim, Bae and Rai establish the classical optimum in Theorem 1 and the single-setting limitation in Theorem 2. They give analytic examples in §4.3 and finite computations in §4.4 and Appendix B. TrureTuring’s D5.S3.Quantum.Information.RandomAccessCodeTwoSettingAdvantage.result proves strict advantage with pure states and two projective settings for every n,d ≥ 2 at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "309db34aebb39dcf99d629ae0cbcef69be1bfc5e",
+        "sha256": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1"
+      },
+      "state": "preparing",
+      "target_digest": "51681c1371bf4b35e09c1cc4fba6784e343c7858afc53462459873285c9bfa93"
+    }
+  }
 }
