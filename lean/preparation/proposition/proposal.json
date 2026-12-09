@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n,d\\ge 2$, does there exist an $(n,d)\\mapsto 1$ quantum random access code using pure states and at most two projective measurement settings whose average probability of recovering the requested letter is strictly greater than that of every classical $(n,d)\\mapsto 1$ code with shared randomness?",
+      "id": "parameter-range",
+      "lean_fragment": "  ∀ n d : ℕ, 2 ≤ n → 2 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X=\\{0,\\ldots,d-1\\}$ and $J=\\{1,\\ldots,n\\}$. Alice receives a word $x\\in X^n$ and Bob receives an index $j\\in J$, sampled independently and uniformly. Alice sends one classical symbol in $X$ or one quantum system of dimension $d$. Bob uses the received system and $j$ to guess $x_j$.",
+      "id": "communication-task",
+      "lean_fragment": "noncomputable def ambainisRACDeterministicValue (n d : ℕ)\n    (E : (Fin n → Fin d) → Fin d) (D : Fin d → Fin n → Fin d) : ℝ :=\n  (1 / ((n : ℝ) * (d : ℝ) ^ n)) *\n    ∑ x, ∑ j, if D (E x) j = x j then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical strategy chooses a shared seed $\\lambda$ independently of the inputs, with weights $w_\\lambda\\ge 0$ summing to $1$. Given $\\lambda$, the encoder is $E_\\lambda:X^n\\to X$ and the decoder is $D_\\lambda:X\\times J\\to X$. Finite mixtures suffice because there are finitely many deterministic pairs of maps. Its average success probability is",
+      "id": "shared-randomness",
+      "lean_fragment": "structure AmbainisRACClassicalStrategy (n d : ℕ) where\n  Λ : Type\n  finite : Fintype Λ\n  weight : Λ → ℝ\n  nonneg : ∀ l, 0 ≤ weight l\n  total : @Finset.sum Λ ℝ _ (@Finset.univ Λ finite) weight = 1\n  encode : Λ → (Fin n → Fin d) → Fin d\n  decode : Λ → Fin d → Fin n → Fin d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_{\\mathrm C}=\\frac{1}{n d^n}\\sum_\\lambda w_\\lambda\n  \\sum_{x\\in X^n}\\sum_{j\\in J}\\mathbf{1}_{\\{D_\\lambda(E_\\lambda(x),j)=x_j\\}}.\n$$",
+      "id": "classical-value",
+      "lean_fragment": "noncomputable def ambainisRACClassicalValue {n d : ℕ}\n    (S : AmbainisRACClassicalStrategy n d) : ℝ :=\n  @Finset.sum S.Λ ℝ _ (@Finset.univ S.Λ S.finite)\n    (fun l => S.weight l * ambainisRACDeterministicValue n d (S.encode l) (S.decode l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quantum encoder chooses a unit vector $\\psi_x\\in\\mathbb C^d$ for each word. For $i\\in\\{0,1\\}$, let $U_i$ be a unitary matrix with columns $u_{i,a}$ indexed by $a\\in X$. Bob measures in the basis chosen by $s:J\\to\\{0,1\\}$ and returns the outcome label. The quantum success probability is",
+      "id": "quantum-witnesses",
+      "lean_fragment": "    ∃ (ψ : (Fin n → Fin d) → Fin d → ℂ)\n      (U : Fin 2 → Matrix (Fin d) (Fin d) ℂ) (s : Fin n → Fin 2),\n      (∀ x, star (ψ x) ⬝ᵥ ψ x = 1) ∧\n      (∀ i, U i ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_{\\mathrm Q}=\\frac{1}{n d^n}\\sum_{x\\in X^n}\\sum_{j\\in J}\n  \\bigl|\\langle u_{s(j),x_j},\\psi_x\\rangle\\bigr|^2.\n$$",
+      "id": "quantum-value",
+      "lean_fragment": "noncomputable def ambainisRACQuantumValue (n d : ℕ) (ψ : (Fin n → Fin d) → Fin d → ℂ)\n    (U : Fin 2 → Matrix (Fin d) (Fin d) ℂ) (s : Fin n → Fin 2) : ℝ :=\n  (1 / ((n : ℝ) * (d : ℝ) ^ n)) *\n    ∑ x, ∑ j, ‖star (fun k => U (s j) k (x j)) ⬝ᵥ ψ x‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $n,d\\ge 2$, does there exist an $(n,d)\\mapsto 1$ quantum random access code using pure states and at most two projective measurement settings whose average probability of recovering the requested letter is strictly greater than that of every classical $(n,d)\\mapsto 1$ code with shared randomness?",
+      "id": "strict-advantage",
+      "lean_fragment": "      ∀ S : AmbainisRACClassicalStrategy n d,\n        ambainisRACClassicalValue S < ambainisRACQuantumValue n d ψ U s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-309db34aebb39dcf99d629ae0cbcef69be1bfc5e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses a normalized encoder and two labeled projective bases and compares the same quantum strategy strictly against all shared-randomness classical strategies under a uniform input law.",
+      "credit": "Andris Ambainis, Dmitry Kravchenko, Sk Sazim, Joonwoo Bae and Ashutosh Rai pose the conjecture in §5 of arXiv:1510.03045v4 and prove the single-setting limitation in Theorem 2. The fixed TrureTuring theorem supplies the general existence proof.",
+      "motivation": "Theorem 2 rules out quantum advantage with one measurement setting. The conjecture asks whether two settings suffice at every admissible word length and alphabet size.",
+      "statement": "For every pair of integers $n,d\\ge 2$, does there exist an $(n,d)\\mapsto 1$ quantum random access code using pure states and at most two projective measurement settings whose average probability of recovering the requested letter is strictly greater than that of every classical $(n,d)\\mapsto 1$ code with shared randomness?",
+      "title": "Two-setting quantum advantage for all (n,d) ↦ 1 random access codes"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出归一化纯态编码、两个带标签的投影测量基和查询选择函数，并以均匀平均成功率严格比较同一个量子方案与所有允许共享随机性的经典方案。",
+      "credit": "Andris Ambainis、Dmitry Kravchenko、Sk Sazim、Joonwoo Bae 与 Ashutosh Rai 在 arXiv:1510.03045v4 第 5 节提出猜想，并在定理 2 证明单设置限制。固定版本的 TrureTuring 声明给出一般存在性证明。",
+      "motivation": "原文定理 2 证明一个测量设置无法取得量子优势。第 5 节猜想询问两个设置是否对每种非平凡词长和字母表大小都足够。",
+      "statement": "对任意整数 $n,d\\ge 2$，是否存在一个使用纯态和至多两种投影测量设置的 $(n,d)\\mapsto 1$ 量子随机访问码，使其正确恢复所查询字母的平均概率严格高于每一个允许共享随机性的经典 $(n,d)\\mapsto 1$ 随机访问码？",
+      "title": "所有 (n,d) ↦ 1 随机访问码的两测量设置量子优势"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-170033-9DAA-AmbainisRACTwoSettingAdvantage",
+  "review_scope": {
+    "boundary_cases": "The conditions include both lower endpoints without exceptions. One setting is permitted by the selector type and is ruled out for a strict advantage by the paper’s Theorem 2.",
+    "correspondence": {
+      "conclusion": "For each admissible n and d, one quantum encoder, two basis matrices and a query selector achieve a strict uniform average success advantage against every classical strategy.",
+      "correspondence": "Fin n relabels the queries from one-based to zero-based indices. The classical indicator and squared quantum overlap give the respective per-input success probabilities before averaging.",
+      "definitions": "Words, queries and transmitted systems follow §2. A finite mixture of deterministic maps follows §3.1. The quantum model uses pure states and two labeled orthonormal bases, as in §4.2.1.",
+      "hypotheses": "Both sizes are at least two. Inputs are independently uniform. Seed weights are independent of inputs and normalized. States have norm one and both measurement matrices are unitary.",
+      "reviewer": "site-review-BoELmWSfayJruaBiGFlQwzL6BaBRFi5u09WfXgEdAos",
+      "scope": "This covers the general existence question at the resource level named in §5. The paper also asks about upper-bound tightness, extra settings and its specific Fourier-basis protocol.",
+      "source_statement": "The general two-setting existence conjecture in §5, p. 23, with its general existence restatement in §6, p. 25 of arXiv:1510.03045v4."
+    },
+    "dependencies": "The target builds its score definitions with Mathlib finite sums and complex matrix algebra. The recorded later proof is a separate citation to the fixed TrureTuring declaration.",
+    "domains": "Finite n-letter words over a d-symbol alphabet, one d-symbol classical message or one d-dimensional quantum state, n query positions and up to two labeled measurement bases.",
+    "nonvacuity": "Both input sets are nonempty at all admissible sizes. A singleton seed gives a classical strategy, and states and projective bases of the required dimensions exist.",
+    "preparer": "site-publication-309db34aebb39dcf99d629ae0cbcef69be1bfc5e",
+    "reviewer": "site-review-BoELmWSfayJruaBiGFlQwzL6BaBRFi5u09WfXgEdAos",
+    "source_sha256": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1",
+    "target_digest": "51681c1371bf4b35e09c1cc4fba6784e343c7858afc53462459873285c9bfa93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andris Ambainis",
+      "Dmitry Kravchenko",
+      "Sk Sazim",
+      "Joonwoo Bae",
+      "Ashutosh Rai"
+    ],
+    "locator": "arXiv:1510.03045v4, §5 “Remark”, printed and PDF p. 23, paragraph beginning “We could not consider instances with other values of (n, d)”. The conjecture begins “We conjecture that the quantum advantages would appear” and the next sentence specifies two measurement settings. The general existence question is restated in §6, p. 25.",
+    "path": "README.md",
+    "prior_credit": "Ambainis, Kravchenko, Sazim, Bae and Rai establish the classical optimum in Theorem 1 and the single-setting limitation in Theorem 2. They give analytic examples in §4.3 and finite computations in §4.4 and Appendix B. TrureTuring’s D5.S3.Quantum.Information.RandomAccessCodeTwoSettingAdvantage.result proves strict advantage with pure states and two projective settings for every n,d ≥ 2 at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "309db34aebb39dcf99d629ae0cbcef69be1bfc5e",
+    "sha256": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1"
+  },
+  "source_digest": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1",
+  "sources": {
+    "README.md": {
+      "sha256": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n/-- The average success probability of a deterministic classical code. -/\nnoncomputable def ambainisRACDeterministicValue (n d : ℕ)\n    (E : (Fin n → Fin d) → Fin d) (D : Fin d → Fin n → Fin d) : ℝ :=\n  (1 / ((n : ℝ) * (d : ℝ) ^ n)) *\n    ∑ x, ∑ j, if D (E x) j = x j then 1 else 0\n\n/-- A finite shared-randomness mixture of deterministic classical codes. -/\nstructure AmbainisRACClassicalStrategy (n d : ℕ) where\n  Λ : Type\n  finite : Fintype Λ\n  weight : Λ → ℝ\n  nonneg : ∀ l, 0 ≤ weight l\n  total : @Finset.sum Λ ℝ _ (@Finset.univ Λ finite) weight = 1\n  encode : Λ → (Fin n → Fin d) → Fin d\n  decode : Λ → Fin d → Fin n → Fin d\n\nnoncomputable def ambainisRACClassicalValue {n d : ℕ}\n    (S : AmbainisRACClassicalStrategy n d) : ℝ :=\n  @Finset.sum S.Λ ℝ _ (@Finset.univ S.Λ S.finite)\n    (fun l => S.weight l * ambainisRACDeterministicValue n d (S.encode l) (S.decode l))\n\n/-- The average Born-rule success probability with the two bases selected by the query. -/\nnoncomputable def ambainisRACQuantumValue (n d : ℕ) (ψ : (Fin n → Fin d) → Fin d → ℂ)\n    (U : Fin 2 → Matrix (Fin d) (Fin d) ℂ) (s : Fin n → Fin 2) : ℝ :=\n  (1 / ((n : ℝ) * (d : ℝ) ^ n)) *\n    ∑ x, ∑ j, ‖star (fun k => U (s j) k (x j)) ⬝ᵥ ψ x‖ ^ 2\n\n/-- Ambainis et al., arXiv:1510.03045v4, §5, p. 23. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 2 ≤ n → 2 ≤ d →\n    ∃ (ψ : (Fin n → Fin d) → Fin d → ℂ)\n      (U : Fin 2 → Matrix (Fin d) (Fin d) ℂ) (s : Fin n → Fin 2),\n      (∀ x, star (ψ x) ⬝ᵥ ψ x = 1) ∧\n      (∀ i, U i ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      ∀ S : AmbainisRACClassicalStrategy n d,\n        ambainisRACClassicalValue S < ambainisRACQuantumValue n d ψ U s\n",
+    "state": "preparing",
+    "target_digest": "51681c1371bf4b35e09c1cc4fba6784e343c7858afc53462459873285c9bfa93"
+  },
+  "target_id": "proposition"
+}

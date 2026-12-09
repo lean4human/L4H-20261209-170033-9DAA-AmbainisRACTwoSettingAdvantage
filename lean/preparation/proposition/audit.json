@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers include n = 2 and d = 2 independently and jointly. There is no restriction on d being prime or on the relative order of n and d.",
+      "clause": "parameter-range",
+      "conclusion": "For each admissible pair the rest of the target requires a single quantum witness with strict advantage over the whole classical class.",
+      "definitions": "The parameters are the word length and the alphabet size in §2, and the alphabet size is also the dimension of the transmitted quantum system.",
+      "dependencies": "The size constraints are explicit in the target. The source domains come from §2 and the generality of the conjecture from §5.",
+      "hypotheses": "The frozen prose asks for integers n and d at least two. This domain is represented exactly by natural numbers with both inequalities.",
+      "nonvacuity": "Both inequalities hold at n = d = 2, and every admissible n and d yields a nonempty query set and alphabet of the stated sizes.",
+      "quantifiers": "The target ranges over every pair of natural numbers n and d independently, with the two lower bounds applied before the existential witnesses.",
+      "scope_and_credit": "The five authors propose general advantage in §5 and restate it in §6. Analytic and computed examples in the paper cover specified subfamilies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last source positions correspond to zero and n−1 in Lean. The first and last alphabet labels are zero and d−1 in both.",
+      "clause": "communication-task",
+      "conclusion": "The deterministic classical part counts success precisely when Bob’s decoded letter D(E(x),j) equals the requested letter x_j.",
+      "definitions": "Fin d represents the letters X and Fin n represents J after adding one to the position label. A word is a function from positions to letters.",
+      "dependencies": "Section 2 fixes the one-system communication and the value in Eq. (4). Equations (5) and (6) spell out the deterministic maps.",
+      "hypotheses": "The word and position have independent uniform laws. Alice transmits one letter from X in the classical branch or one d-dimensional state in the quantum branch.",
+      "nonvacuity": "An all-zero word exists for each admissible alphabet and length, and its first position is a legitimate query in the task.",
+      "quantifiers": "The score ranges over every word x and query j, including each of the d^n words and each of the n positions exactly once.",
+      "scope_and_credit": "The model follows the paper’s general random access task. The quantum witness and measurement restrictions are recorded in the separate quantum clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton seed realizes every deterministic pair. Zero weights are allowed and an empty seed type cannot meet the total weight condition.",
+      "clause": "shared-randomness",
+      "conclusion": "All classical strategies in the source model are represented because weights can be pooled by their deterministic map pair, of which there are finitely many.",
+      "definitions": "The fields weight, nonneg and total give a finite probability distribution. The encode and decode fields implement one deterministic map pair per seed.",
+      "dependencies": "The finite index and fields for the two maps are explicit in Target.lean. The reduction to the finite collection of map pairs is in §3.1.",
+      "hypotheses": "A seed is sampled independently of x and j, as expressed by a single fixed weight function on the seed type for the entire strategy.",
+      "nonvacuity": "The seed can be a singleton of weight one with constant zero encoder and decoder, giving a valid strategy at every admissible n and d.",
+      "quantifiers": "For each classical strategy there is a finite seed type, and each seed specifies an encoder on all words and a decoder on all message-query pairs.",
+      "scope_and_credit": "Equations (7)–(10) in the paper supply the mixture description, which permits correlated choices of both maps and includes independent local random choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the seed type contains one point with weight one, the expression is the deterministic average. Weights of zero contribute zero.",
+      "clause": "classical-value",
+      "conclusion": "The resulting real number is exactly the overall average success P_C displayed in the frozen manuscript and both submitted translations.",
+      "definitions": "For each seed Lean multiplies its weight by the deterministic average, whose indicator is one exactly for a correct guess and zero otherwise.",
+      "dependencies": "The deterministic score at Target.lean lines 6–9 gives the indicator and the two finite sums. The classical value forms the weighted sum at lines 21–24.",
+      "hypotheses": "The factor 1/(n d^n) comes from the uniform word and query choices. The fixed seed weights are nonnegative and sum to one.",
+      "nonvacuity": "For n and d at least two, the denominator n d^n is positive and each uniform sum has terms.",
+      "quantifiers": "For a given strategy S, the outer sum ranges over its full seed type and the deterministic value sums over every input word and position.",
+      "scope_and_credit": "This uses the strategy-value definition from Eq. (4) and the mixture identity in Eq. (10). Theorem 1 separately gives the optimal benchmark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The type of the selector permits using a single label, so it expresses at most two settings. Theorem 2 excludes a single setting for a code with strict advantage.",
+      "clause": "quantum-witnesses",
+      "conclusion": "These three witnesses define a single pure-state code with at most two rank-one projective measurement settings and the outcome label as Bob’s guess.",
+      "definitions": "The state lies in the d-dimensional complex space. The columns of each unitary form an orthonormal basis whose projectors have outcomes indexed by X.",
+      "dependencies": "The normalization uses the conjugate dot product in Target.lean and membership in Mathlib’s matrix unitary group supplies orthonormal columns.",
+      "hypotheses": "Each state has squared norm one and each matrix lies in the unitary group. The selector depends solely on the query position.",
+      "nonvacuity": "For every allowed d, the first standard basis vector is a unit state and identity matrices provide examples of legal settings before imposing strict advantage.",
+      "quantifiers": "For fixed n and d, the witnesses choose one state for every word, one matrix for each of two labels and one label for every query.",
+      "scope_and_credit": "Section 4.2.1 uses pure states and rank-one projectors. The §5 existence claim leaves the bases and selector free, while the p. 26 protocol claim specifies a construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies to the first and last query and to each letter, including labels zero and d−1. The exponent is two on the whole norm.",
+      "clause": "quantum-value",
+      "conclusion": "The norm square appearing in Target.lean is the term in P_Q, and the accompanying denominator applies the same uniform mean as P_C.",
+      "definitions": "The target extracts column x j of U (s j), conjugates its coordinates and takes its dot product with the state vector ψ x.",
+      "dependencies": "The extracted column is indexed by k in Target.lean and Fin d supplies that whole finite index set. Section 2 provides the Born rule and averaging convention.",
+      "hypotheses": "The vectors have norm one and the unitary columns form an orthonormal basis, so the squared absolute inner product is the Born probability of that column’s outcome.",
+      "nonvacuity": "The space has at least two coordinates, the column index x j exists for each input pair and the averaging denominator is positive.",
+      "quantifiers": "The quantum score sums the probability of a correct outcome over every word x and every query j for the same fixed encoder and selector.",
+      "scope_and_credit": "This is the manuscript’s value specialized to the rank-one projective witnesses. Section 4.2.2 computes it for the authors’ protocol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The deterministic domain is finite and every mixture is bounded by a deterministic maximum. The universal strict comparison therefore covers a classical maximizer.",
+      "clause": "strict-advantage",
+      "conclusion": "The exact Lean comparison has classical success on the left and quantum success on the right of a strict less-than sign, so equality gives no advantage.",
+      "definitions": "The values compared are the real uniform mean probabilities defined in the two preceding value clauses, for the same size parameters and task.",
+      "dependencies": "Equation (10) and Theorem 1 give the paper’s classical benchmark. The target spells out the full comparison without assuming an optimality statement.",
+      "hypotheses": "The comparison is over the full mixture class and uses the normalized states, unitary bases and query selector fixed by the existential witnesses.",
+      "nonvacuity": "Legal classical strategies exist, including every deterministic pair as a singleton mixture. The comparison imposes a substantive bound on the quantum witness.",
+      "quantifiers": "One triple of quantum witnesses is chosen for each n,d before quantifying over every shared-randomness classical strategy S in the target.",
+      "scope_and_credit": "The general two-setting conjecture belongs to the five paper authors. The fixed later TrureTuring result proves this existence claim for all admissible sizes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1c3082eb54c8160d5bef49f344d8ecfe7d40374f74ed5870a4cf3028e30b14b",
+  "repository": "lean4human/L4H-20261209-170033-9DAA-AmbainisRACTwoSettingAdvantage",
+  "reviewer_operation": "site-review-BoELmWSfayJruaBiGFlQwzL6BaBRFi5u09WfXgEdAos",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions specify the full universal size range, input laws, one transmitted system, the complete shared-randomness comparator and both uniform scores. The Lean target preserves the quantifier order, the pure-state and two-setting witnesses and the strict comparison. These jointly capture the general resource-limited existence conjecture of §5, p. 23. The §6 restatement and the separate questions at pp. 23 and 26 were checked against this scope.",
+  "source_digest": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1",
+  "target_id": "proposition"
+}

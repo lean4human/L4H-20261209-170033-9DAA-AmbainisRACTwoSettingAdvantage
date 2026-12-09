@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，对任意词长 $n\\ge 2$ 和字母表大小 $d\\ge 2$，定理 2 所确定的最少测量设置数是否都足以实现量子优势。"
         }
       },
+      "review": {
+        "boundary_cases": "The conditions include both lower endpoints without exceptions. One setting is permitted by the selector type and is ruled out for a strict advantage by the paper’s Theorem 2.",
+        "correspondence": {
+          "conclusion": "For each admissible n and d, one quantum encoder, two basis matrices and a query selector achieve a strict uniform average success advantage against every classical strategy.",
+          "correspondence": "Fin n relabels the queries from one-based to zero-based indices. The classical indicator and squared quantum overlap give the respective per-input success probabilities before averaging.",
+          "definitions": "Words, queries and transmitted systems follow §2. A finite mixture of deterministic maps follows §3.1. The quantum model uses pure states and two labeled orthonormal bases, as in §4.2.1.",
+          "hypotheses": "Both sizes are at least two. Inputs are independently uniform. Seed weights are independent of inputs and normalized. States have norm one and both measurement matrices are unitary.",
+          "reviewer": "site-review-BoELmWSfayJruaBiGFlQwzL6BaBRFi5u09WfXgEdAos",
+          "scope": "This covers the general existence question at the resource level named in §5. The paper also asks about upper-bound tightness, extra settings and its specific Fourier-basis protocol.",
+          "source_statement": "The general two-setting existence conjecture in §5, p. 23, with its general existence restatement in §6, p. 25 of arXiv:1510.03045v4."
+        },
+        "dependencies": "The target builds its score definitions with Mathlib finite sums and complex matrix algebra. The recorded later proof is a separate citation to the fixed TrureTuring declaration.",
+        "domains": "Finite n-letter words over a d-symbol alphabet, one d-symbol classical message or one d-dimensional quantum state, n query positions and up to two labeled measurement bases.",
+        "evidence": {
+          "audit_sha256": "d2157b4b3f04ac35d8f16502db0fce4cb9993738378bd7ea401beb137eee6675",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1c3082eb54c8160d5bef49f344d8ecfe7d40374f74ed5870a4cf3028e30b14b"
+        },
+        "nonvacuity": "Both input sets are nonempty at all admissible sizes. A singleton seed gives a classical strategy, and states and projective bases of the required dimensions exist.",
+        "preparer": "site-publication-309db34aebb39dcf99d629ae0cbcef69be1bfc5e",
+        "reviewer": "site-review-BoELmWSfayJruaBiGFlQwzL6BaBRFi5u09WfXgEdAos",
+        "source_sha256": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1",
+        "target_digest": "51681c1371bf4b35e09c1cc4fba6784e343c7858afc53462459873285c9bfa93"
+      },
       "source": {
         "authors": [
           "Andris Ambainis",
@@ -38,7 +62,7 @@
         "revision": "309db34aebb39dcf99d629ae0cbcef69be1bfc5e",
         "sha256": "9efc881995968f294afa735435ce204386769648942f8d6f22003b9cf21b60a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51681c1371bf4b35e09c1cc4fba6784e343c7858afc53462459873285c9bfa93"
     }
   }
